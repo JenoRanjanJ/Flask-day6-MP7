@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bugs</h2>
+{% if last_bug %}
+<p>Last submitted bug: <b>{{ last_bug }}</b></p>
+{% endif %}
+<ul>
+  {% for bug in bugs %}
+    <li><b>{{ bug.title }}</b>: {{ bug.description }}</li>
+  {% else %}
+    <p>No bugs reported yet.</p>
+  {% endfor %}
+</ul>
+{% endblock %}
